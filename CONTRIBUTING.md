@@ -49,6 +49,7 @@ node bin/cli.mjs circuits.csv
 
 ```shell
 npm test
+npm run format:check
 ```
 
 Then:
