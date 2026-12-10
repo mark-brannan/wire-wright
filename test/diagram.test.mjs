@@ -32,7 +32,13 @@ test('planned circuits and unmeasured runs are marked', () => {
 });
 
 test('a circuit name cannot inject markup, and a rejected row is drawn as an error', () => {
-  const row = { name: '<img src=x onerror=alert(1)>', amps: '5', length_ft: '10', engine_space: 'true', insulation_c: '60' };
+  const row = {
+    name: '<img src=x onerror=alert(1)>',
+    amps: '5',
+    length_ft: '10',
+    engine_space: 'true',
+    insulation_c: '60',
+  };
   const circuit = { row, sized: sizeRow(row) };
   assert.ok(!diagramSVG([circuit]).includes('<img'));
   assert.equal(circuitMarks(circuit).error, true);

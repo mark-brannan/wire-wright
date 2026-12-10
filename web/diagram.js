@@ -13,8 +13,10 @@
 const ROW = 44;
 const TOP = 56;
 const BUS_X = 130;
-const FUSE_X = 160, FUSE_W = 64;
-const LOAD_X = 470, LOAD_W = 230;
+const FUSE_X = 160,
+  FUSE_W = 64;
+const LOAD_X = 470,
+  LOAD_W = 230;
 const WIDTH = LOAD_X + LOAD_W + 10;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -35,7 +37,8 @@ export function circuitMarks({ row, sized }) {
 // (`row`, CSV-shaped strings) and what `sizeRow` returned for it (`sized`).
 export function diagramSVG(circuits) {
   const height = TOP + Math.max(circuits.length, 1) * ROW;
-  const busTop = TOP - 20, busBottom = TOP + (circuits.length - 1) * ROW + 10;
+  const busTop = TOP - 20,
+    busBottom = TOP + (circuits.length - 1) * ROW + 10;
   const parts = [];
 
   parts.push(
@@ -52,7 +55,9 @@ export function diagramSVG(circuits) {
     const y = TOP + i * ROW;
     const r = sized.row;
     const { planned, guessed, error } = circuitMarks({ row, sized });
-    const cls = ['dg-circuit', planned ? 'dg-planned' : '', error ? 'dg-error' : ''].join(' ').trim();
+    const cls = ['dg-circuit', planned ? 'dg-planned' : '', error ? 'dg-error' : '']
+      .join(' ')
+      .trim();
     const fuse = r && r.fuse !== null ? `${r.fuse} A` : '—';
     const awg = !r ? 'not sized' : r.awg === null ? '4/0+' : `${r.awg} AWG`;
     const wireMid = (FUSE_X + FUSE_W + LOAD_X) / 2;

@@ -22,6 +22,7 @@ jobs:
       # The one dependency is `ampacity`, which is data and ships no code.
       - run: npm ci
       - run: npm test
+      - run: npm run format:check || { echo "::error::run npm run format"; exit 1; }
 
   # Refuses to call an empty PR green: a branch whose tree equals its base at
   # the merge base (a stray commit reverted it) merges cleanly and lands
