@@ -30,7 +30,8 @@ For each circuit, the conductor is the **larger** of:
 The fuse/breaker is the smallest standard rating at or above 125% of a
 continuous load (100% if flagged non-continuous), and never above the
 derated ampacity of the chosen conductor — the conductor is upsized if no
-standard rating fits that window.
+standard rating fits that window, and the output then reads "fuse rating"
+as the rule that decided.
 
 ## Data provenance
 

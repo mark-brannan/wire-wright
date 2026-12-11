@@ -78,7 +78,7 @@ test('published case: 30 A, 10 ft, engine space is 10 AWG on a 40 A fuse', () =>
   assert.equal(s.row.fuse, 40);
 });
 
-test('a bundled short run is set by ampacity, not voltage drop', () => {
+test('a bundled short run is set by the fuse rating, not voltage drop', () => {
   // 15 A, 8 ft at 10% needs only 18 AWG for voltage drop, but two bundled
   // conductors carry 0.7 of table ampacity: 16 AWG is the heat minimum, and a
   // 20 A fuse (125% of 15 A, rounded up) then forces 14 AWG (24.5 A).
@@ -89,7 +89,7 @@ test('a bundled short run is set by ampacity, not voltage drop', () => {
     drop_pct: '10',
     bundle: '2',
   });
-  assert.equal(s.row.governs, 'ampacity');
+  assert.equal(s.row.governs, 'fuse-rating');
   assert.equal(s.row.awg, '14');
   assert.equal(s.row.fuse, 20);
   assert.equal(s.row.wire_ampacity, 24.5);

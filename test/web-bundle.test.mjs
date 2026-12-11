@@ -19,7 +19,7 @@ const samplePath = path.join(root, 'web/sample-circuits.csv');
 
 const SPOT_CHECKS = [
   { amps: 20, lengthFt: 18, dropPct: 3, voltage: 12 }, // voltage drop governs (the README example)
-  { amps: 20, lengthFt: 4, dropPct: 3, voltage: 12 }, // ampacity governs at the same current, short run
+  { amps: 20, lengthFt: 4, dropPct: 3, voltage: 12 }, // the fuse rating governs at the same current, short run
   { amps: 30, lengthFt: 10, dropPct: 3, voltage: 12, engineSpace: true },
   { amps: 22, lengthFt: 5, dropPct: 10, voltage: 12 },
   { amps: 15, lengthFt: 40, dropPct: 3, voltage: 24, bundleCount: 3 },
@@ -108,7 +108,12 @@ test('each grid row shows the wire, fuse and flags the CLI prints for it', async
     assert.equal(shown.awg, awg, name);
     assert.equal(shown.fuse, `${fuse} A`, name);
     assert.equal(shown.flags.join(' '), flags, name);
-    assert.equal(shown.rule, governs === 'voltage-drop' ? 'voltage drop' : 'heat (ampacity)', name);
+    const label = {
+      'voltage-drop': 'voltage drop',
+      ampacity: 'heat (ampacity)',
+      'fuse-rating': 'fuse rating',
+    }[governs];
+    assert.equal(shown.rule, label, name);
     assert.equal(shown.note, '', name);
   });
 });
@@ -123,8 +128,8 @@ test('the sample list shows what the demo says it shows', () => {
     'a circuit set by voltage drop',
   );
   assert.ok(
-    sized.some((s) => s.row.governs === 'ampacity'),
-    'a circuit set by ampacity',
+    sized.some((s) => s.row.governs === 'fuse-rating'),
+    'a circuit set by the fuse rating',
   );
   for (const f of ['length:guess', 'amps:guess', 'planned']) assert.ok(flags.includes(f), f);
   assert.ok(
