@@ -18,7 +18,11 @@ export { sizeCircuit, parseCSV, sizeRow, sizeRows, diagramSVG };
 export const sampleRows = () => parseCSV(SAMPLE_CSV);
 
 const AWG_LABEL = (awg) => (awg === null ? '4/0+' : `${awg} AWG`);
-const RULE_LABEL = { 'voltage-drop': 'voltage drop', ampacity: 'heat (ampacity)' };
+const RULE_LABEL = {
+  'voltage-drop': 'voltage drop',
+  ampacity: 'heat (ampacity)',
+  'fuse-rating': 'fuse rating',
+};
 
 function sentence(r, lengthFt) {
   if (r.awg === null) return r.warnings[0];
