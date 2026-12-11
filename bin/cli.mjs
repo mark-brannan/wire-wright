@@ -13,7 +13,8 @@ const USAGE = `usage: wire-wright <circuits.csv>
 
 required columns: name, amps, length_ft (round trip)
 optional: drop_pct (3|10, default 3), voltage (default 12), engine_space,
-          bundle, insulation_c (default 105), continuous (default true),
+          bundle (current-carrying conductors bundled together, default 1),
+          insulation_c (default 105), continuous (default true),
           amps_source, length_source (guess|spec|measured), status, notes`;
 
 function main() {
