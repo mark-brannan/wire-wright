@@ -45,8 +45,9 @@ at <https://boathowto.com/wiresize/wiresize_tables_abyc.pdf>. The
 voltage-drop formula (K = 10.75, copper DC) is the standard E-11 method;
 this implementation's output is test-verified against the ABYC 3% and 10%
 conductor-size lookup tables from the same document (`npm test`).
-The `bundle` column's wording is ABYC E-11 (2003) §11.16.1.3.8.1, which in
-that edition sits under AC systems.
+The `bundle` column counts current-carrying conductors, as ABYC E-11 (2003)
+§11.16.1.3.8.1 does; that clause's 24 in threshold is for AC systems, and
+the republished DC table names no length, so none is applied here.
 
 ## CSV columns
 
@@ -58,7 +59,7 @@ that edition sits under AC systems.
 | `drop_pct`                     | no       | 3 (default, critical) or 10                                                  |
 | `voltage`                      | no       | system voltage, default 12                                                   |
 | `engine_space`                 | no       | true/false, default false                                                    |
-| `bundle`                       | no       | current-carrying conductors bundled for more than 24 in, default 1           |
+| `bundle`                       | no       | current-carrying conductors bundled together, default 1                      |
 | `insulation_c`                 | no       | insulation rating °C, default 105                                            |
 | `continuous`                   | no       | default true; false uses 100% fuse target                                    |
 | `amps_source`, `length_source` | no       | `guess` / `spec` / `measured` — anything not `measured` is flagged in output |
