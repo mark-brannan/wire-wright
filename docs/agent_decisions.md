@@ -15,3 +15,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261117t213810z
 - The editable table and live sizing already shipped in #24, so this PR adds only the diagram stub and leaves the dist-web housekeeping question open Undo: none needed; nothing changed ([#7](https://github.com/mark-brannan/wire-wright/issues/7)) (no PR, branch claude/circuit-table-demo)
+
+### 20261211t190653z
+- bundle help worded 'current-carrying conductors bundled for more than 24 in'; NEC 210.20(A) cited via IAEI Magazine's quote Undo: revert ([#35](https://github.com/mark-brannan/wire-wright/pull/35))
