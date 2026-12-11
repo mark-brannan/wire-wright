@@ -75,3 +75,11 @@ test('governs stays voltage-drop or ampacity when the fuse fits', () => {
     'ampacity',
   );
 });
+
+test('governs keeps its minimum when no standard fuse fits at the top of the table', () => {
+  // 420 A needs 4/0 for ampacity; 125% of load has no fuse under 4/0's ampacity.
+  const r = sizeCircuit({ amps: 420, lengthFt: 2, dropPct: 3, voltage: 12 });
+  assert.equal(r.awg, '4/0');
+  assert.equal(r.fuse, null);
+  assert.equal(r.governs, 'ampacity');
+});
