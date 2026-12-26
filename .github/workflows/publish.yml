@@ -69,4 +69,4 @@ jobs:
       - name: npm publish
         run: |
           PRE=$(node -p "(require('./package.json').version.split('-')[1] || '').split('.')[0]")
-          npm publish --tag "${PRE:-latest}"
+          npm publish ${PRE:+--tag "$PRE"}
