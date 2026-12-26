@@ -13,7 +13,7 @@ circuits. Reads a CSV circuit list, prints a sizing table, and flags
 circuits whose inputs are still guesses.
 
 ```
-npx wire-wright circuits.csv
+npx wire-wright@alpha circuits.csv
 ```
 
 ## Method
