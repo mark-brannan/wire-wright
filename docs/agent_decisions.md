@@ -18,3 +18,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261211t190653z
 - bundle help worded 'current-carrying conductors bundled for more than 24 in'; NEC 210.20(A) cited via IAEI Magazine's quote Undo: revert ([#35](https://github.com/mark-brannan/wire-wright/pull/35))
+
+### 20261226t163823z
+- wire-wright's install line names the alpha tag; npm's latest is left for the first plain version Undo: npm dist-tag add wire-wright@<version> latest ([#39](https://github.com/mark-brannan/wire-wright/pull/39))
