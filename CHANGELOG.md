@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.3-alpha.0](https://github.com/mark-brannan/wire-wright/compare/v0.0.2-alpha.0...v0.0.3-alpha.0) (2026-12-26)
+
+
+### Fixed
+
+* **ci:** pass an npm dist-tag when publishing ([#39](https://github.com/mark-brannan/wire-wright/issues/39)) ([eb55bf0](https://github.com/mark-brannan/wire-wright/commit/eb55bf09766469d166171d32edea547ee03e4c36))
+
 ## [0.0.2-alpha.0](https://github.com/mark-brannan/wire-wright/compare/v0.0.1-alpha.0...v0.0.2-alpha.0) (2026-12-22)
 
 
