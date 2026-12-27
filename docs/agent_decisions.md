@@ -21,3 +21,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261226t163823z
 - wire-wright's install line names the alpha tag; npm's latest is left for the first plain version Undo: npm dist-tag add wire-wright@<version> latest ([#39](https://github.com/mark-brannan/wire-wright/pull/39))
+
+### 20261227t214312z
+- Keep 'current-carrying conductors' and add that too high a bundle count only oversizes the wire Undo: revert ([#41](https://github.com/mark-brannan/wire-wright/pull/41))
