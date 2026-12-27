@@ -66,6 +66,9 @@ the republished DC table names no length, so none is applied here.
 | `status`                       | no       | e.g. `planned` / `installed` — non-installed flagged                         |
 | `notes`                        | no       | free text, passed through                                                    |
 
+If unsure of the `bundle` count, count high: too high a count never picks a
+thinner wire, only the same, a thicker one, or no size or fuse if none fits.
+
 ## Limits
 
 - DC only, copper conductors, AWG 18 through 4/0.
