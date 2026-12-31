@@ -24,3 +24,6 @@ heading is the UTC stamp, so `agent_decisions.md#<stamp>` links one entry.
 
 ### 20261227t214312z
 - Keep 'current-carrying conductors' and add that too high a bundle count only oversizes the wire Undo: revert ([#41](https://github.com/mark-brannan/wire-wright/pull/41))
+
+### 20261231t080553z
+- AGENTS.md: an agent merges main into a PR branch, overriding CONTRIBUTING.md's rebase line Undo: revert the AGENTS.md commit ([#43](https://github.com/mark-brannan/wire-wright/pull/43))
