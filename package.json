@@ -12,6 +12,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "coverage": "c8 --all --reporter=text-summary --reporter=cobertura --include=\"lib/**/*.js\" --include=\"bin/**/*.mjs\" --include=\"web/**/*.js\" --include=\"scripts/**/*.mjs\" node --test",
     "build:web": "node scripts/build-web.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -41,6 +42,7 @@
     "LICENSE"
   ],
   "devDependencies": {
+    "c8": "12.0.0",
     "esbuild": "^0.28.2",
     "prettier": "3.10.3"
   }
